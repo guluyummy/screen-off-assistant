@@ -1,0 +1,34 @@
+# 通用云端打包工作流模板（由 JReleaser Studio 生成，未检测到 Tauri 项目）
+# 触发：推送 v* 标签（如 v0.1.0）自动运行；也可在 Actions 页面手动触发。
+# 这里只有占位步骤，不能直接完成构建或发布，请按项目实际打包方式补齐。
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+# 默认只读：占位构建不需要写仓库。
+# 若要创建 GitHub Release，请改为 `contents: write`，
+# 或像本项目 release.yml 那样只在发布 job 上授予 write。
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: 替换为真实构建命令（如 npm run build / cargo build 等）。
+      - name: Build (placeholder)
+        run: |
+          echo "::warning::TODO 替换为真实构建命令"
+          echo "tag: $GITHUB_REF_NAME"
+      # TODO: 构建完成后用 actions/upload-artifact 上传产物，
+      # 并（可选）用 softprops/action-gh-release 或 gh CLI 创建 Release 草稿。
