@@ -1,0 +1,21 @@
+project:
+  name: screen-off-assistant
+  version: 2.5.1
+  description: 熄屏助手，双模式，笔记本 vibe coding必需
+  copyright: Copyright 2026 screen-off assistant
+  authors:
+    - Gulu
+  license: MIT
+  languages:
+    java:
+      groupId: com.screen-off-assistant.myapp
+release:
+  github:
+    owner: guluyummy
+    name: screen-off-assistant
+    overwrite: true
+    connectTimeout: 60
+    readTimeout: 300
+checksum:
+  algorithms:
+    - SHA-256
